@@ -34,11 +34,20 @@ class ItemScreen extends StatelessWidget {
               actions: [
                 TextButton(
                   onPressed: () {
+                    final categoryId = int.tryParse(_categoryIdController.text) ?? 0;
+                    final quantity = int.tryParse(_quantityController.text) ?? 0;
+                    final price = double.tryParse(_priceController.text) ?? 0.0;
+                    
+                    if (categoryId == 0 || quantity == 0 || price == 0) {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Pastikan Category ID, Jumlah, dan Harga berisi angka valid')));
+                      return;
+                    }
+
                     context.read<ItemBloc>().add(AddItem(
-                      int.parse(_categoryIdController.text),
+                      categoryId,
                       _nameController.text,
-                      int.parse(_quantityController.text),
-                      double.parse(_priceController.text)
+                      quantity,
+                      price
                     ));
                     Navigator.pop(context);
                   },
