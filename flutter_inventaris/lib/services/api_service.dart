@@ -22,11 +22,16 @@ class ApiService {
     throw Exception('Failed to load data');
   }
 
-  Future<dynamic> post(String endpoint, Map<String, dynamic> data) async {
-    final headers = await _getHeaders();
-    final response = await http.post(Uri.parse('${ApiConstants.baseUrl}$endpoint'), headers: headers, body: jsonEncode(data));
-    if (response.statusCode == 200 || response.statusCode == 201) return jsonDecode(response.body);
-    throw Exception('Failed to post data');
+  Future<dynamic> post(String endpoint, Map<String, dynamic> body) async {
+    final response = await http.post(
+      Uri.parse('${ApiConstants.baseUrl}$endpoint'),
+      headers: await _getHeaders(),
+      body: jsonEncode(body),
+    );
+    if (response.statusCode == 200 || response.statusCode == 201) {
+      return jsonDecode(response.body);
+    }
+    throw Exception('Error ${response.statusCode}: ${response.body}');
   }
 
   Future<dynamic> put(String endpoint, Map<String, dynamic> data) async {
